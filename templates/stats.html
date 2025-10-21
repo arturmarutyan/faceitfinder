@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Статистика {{ nickname }} - Faceit</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="{{ player['avatar'] }}">
+            <h1>Статистика игрока: {{ player.nickname }}</h1>
+            <h2>{{ elo }} elo</h2>
+            <a href="/" class="back-link">← Назад к поиску</a>
+        </div>
+
+        {% if stats.lifetime %}
+        <div class="stats-section">
+            <h2>Общая статистика CS2</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Матчи</h3>
+                    <p class="stat-value">{{ stats.lifetime['Total Matches'] }}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Win Rate</h3>
+                    <p class="stat-value">{{ stats.lifetime['Win Rate %'] }}%</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Реальный К/Д</h3>
+                    <p class="stat-value">{{ kd }}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>ADR</h3>
+                    <p class="stat-value">{{ stats.lifetime['ADR'] }}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Процент Хедшотов</h3>
+                    <p class="stat-value">{{ stats.lifetime['Average Headshots %'] }}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>AVG</h3>
+                    <p class="stat-value">{{ avg }}</p>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% for map in stats['segments'] %}
+            <div class="map-card">
+                <h1 class="map-name">{{ map['label'] }}</h1>
+                <img src="{{ map['img_regular'] }}">
+                <div class="stat-card">
+                    <h3>Матчи</h3>
+                    <p class="stat-value">{{ map.stats['Matches'] }}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Win Rate</h3>
+                    <p class="stat-value">{{ map.stats['Win Rate %'] }}%</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Реальный К/Д</h3>
+                    {% set kills = map.stats['Kills'] | float %}
+                    {% set deaths = map.stats['Deaths'] | float %}
+                    <p class="stat-value">{{ (kills / deaths) | round(2) if deaths > 0 else 'N/A' }}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>ADR</h3>
+                    <p class="stat-value">{{ map.stats['ADR'] }}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Процент Хедшотов</h3>
+                    <p class="stat-value">{{ map.stats['Average Headshots %'] }}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>AVG</h3>
+                    <p class="stat-value">{{ map.stats['Average Kills'] }}</p>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</body>
+</html>
